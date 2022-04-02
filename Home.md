@@ -10,15 +10,19 @@ CやObjective-Cでコードを書いたことがある人はよく知ってい�
 グローバルスコープで書かれたコードをプログラムのエントリポイントにするための`main()`関数は必要ありません。
 また、すべての文の最後にセミコロン`;`を記述する必要もありません。
 
-このツアーでは、様々なプログラミングタスクを達成する方法を示すことで、Swift でコードを書き始めるために十分な情報を提供します。このツアーで紹介されたことはすべて、この本の残りの部分で詳しく説明されているので、理解できないことがあっても心配しないでください。
+このツアーでは、様々なタスクを果たすプログラムを示すことで、Swiftコーディングを始めるために十分な情報を提供します。
+このツアーを進めていくにあたって理解できないことがあっても、残りの部分で詳しく説明されているので心配しないでください。
 
 > NOTE\
 > For the best experience, open this chapter as a playground in Xcode. Playgrounds allow you to edit the code listings and see the result immediately.
 > [Download Playground]()
 
-# Simple Values
+# 単純な値
+_Simple Values_
 
-定数を作るにはlet、変数を作るにはvarを使用します。定数の値はコンパイル時に知る必要はありませんが、正確に一度だけ値を代入する必要があります。つまり、定数を使って、一度決めた値をいろいろなところで使うような名前をつけることができるのです。
+定数を作るには`let`、変数を作るには`var`を使用します。
+定数の値はコンパイル時に決定していなくても、一度だけ値を代入しておく必要があります。
+つまり、定数を使って、一度決めた値をいろいろなところで呼び出せるように名前をつけることができます。
 
 ```Swift
 var myVariable = 42
@@ -26,9 +30,12 @@ myVariable = 50
 let myConstant = 42
 ```
 
-定数や変数は、代入したい値と同じ型でなければなりません。しかし、必ずしも明示的に型を書く必要はない。定数や変数を作るときに値を与えると、コンパイラがその型を推論してくれます。上の例では、初期値が整数なので、コンパイラーはmyVariableが整数であると推論します。
+定数や変数は、代入したい値と同じ型でなければなりません。
+しかし、常に型を明示する必要はありません。
+定数や変数を作るときに値を与えると、コンパイラがその型を推論してくれます。
+上の例では、初期値が整数なので、コンパイラーは定数`myVariable`の型が整数であると推論します。
 
-初期値で十分な情報が得られない場合（あるいは初期値でない場合）、変数の後にコロンで区切って型を指定します。
+初期値で十分な情報が得られない場合（あるいは初期値がない場合）、変数の後にコロン`:`で区切って型を指定します。
 
 ```Swift
 let implicitInteger = 70
@@ -39,7 +46,8 @@ let explicitDouble: Double = 70
 > EXPERIMENT
 > Create a constant with an explicit type of Float and a value of 4.
 
-値が暗黙のうちに別の型に変換されることはありません。もし値を別の型に変換する必要がある場合は、明示的に目的の型のインスタンスを作成してください。
+値が暗黙のうちに別の型に変換されることはありません。
+もし、値を別の型に変換する必要がある場合は、明示的に目的の型のインスタンスを作成してください。
 
 ```Swift
 let label = "The width is "
@@ -50,7 +58,9 @@ let widthLabel = label + String(width)
 > EXPERIMENT
 > Try removing the conversion to String from the last line. What error do you get?
 
-文字列に値を含めるには、さらに簡単な方法がある。値を括弧で囲み、括弧の前にバックスラッシュ(\)を書きます。例えば
+文字列に値を含める方法も簡単です。
+値を括弧で囲み、括弧の前にバックスラッシュ記号`\`を書きます。
+例えば...
 
 ```Swift
 let apples = 3
@@ -62,7 +72,9 @@ let fruitSummary = "I have \(apples + oranges) pieces of fruit."
 > EXPERIMENT
 > Use \() to include a floating-point calculation in a string and to include someone’s name in a greeting.
 
-複数行に渡る文字列には、3つのダブルクォーテーション("")を使用します。各引用符の行頭の字下げは、閉じる引用符の字下げと一致する限り、削除されます。例えば
+複数行に渡る文字列には、3つのダブルクォーテーション記号`"""`を使用します。各
+引用符の行頭の字下げは、閉じる引用符の字下げと一致する限り、削除されます。
+例えば...
 
 ```Swift
 let quotation = """
@@ -71,7 +83,9 @@ And then I said "I have \(apples + oranges) pieces of fruit."
 """
 ```
 
-配列や辞書を括弧（[]）で作成し、その要素にアクセスするには、括弧内にインデックスまたはキーを記述します。最後の要素の後にカンマを書くことができる。
+配列や辞書は角括弧`[]`で作成します。
+そして、その要素にアクセスするには角括弧にインデックスまたはキーを記述します。
+最後の要素の後にカンマ記号`,`を書くことができます。
 
 ```Swift
 var shoppingList = ["catfish", "water", "tulips"]
@@ -84,7 +98,7 @@ var occupations = [
 occupations["Jayne"] = "Public Relations"
 ```
 
-配列は、要素を追加すると自動的に大きくなります。
+配列のサイズは、要素を追加すると自動的に大きくなります。
 
 ```Swift
 shoppingList.append("blue paint")
@@ -98,14 +112,15 @@ let emptyArray: [String] = []
 let emptyDictionary: [String: Float] = [:]
 ```
 
-型情報を推測できる場合は、変数に新しい値を設定するときや関数に引数を渡すときなど、空の配列を[]、空の辞書を[:]と記述することができます。
+変数に新しい値を設定する際や関数に引数を渡す際などに型情報を推論できる場合は、、空の配列を`[]`あるいは空の辞書を`[:]`と記述できます。
 
 ```Swift
 shoppingList = []
 occupations = [:]
 ```
 
-# Control Flow
+# 制御フロー
+_Control Flow_
 
 条件分岐にはifとswitchを、ループにはfor-in、while、repeat-whileを使用します。条件やループの変数を括弧で囲むのは任意です。本文を囲む中括弧は必須です。
 
