@@ -1,21 +1,24 @@
-Tradition suggests that the first program in a new language should print the words “Hello, world!” on the screen. In Swift, this can be done in a single line:
+新しい言語のプログラムをはじめて実行する際は、画面に`"Hello, world!"`を表示する伝統がありますが、 Swiftはこれを1行で完了できます。
 
 ```Swift
 print("Hello, world!")
 // Prints "Hello, world!"
 ```
 
-If you have written code in C or Objective-C, this syntax looks familiar to you—in Swift, this line of code is a complete program. You don’t need to import a separate library for functionality like input/output or string handling. Code written at global scope is used as the entry point for the program, so you don’t need a main() function. You also don’t need to write semicolons at the end of every statement.
+CやObjective-Cでコードを書いたことがある人はよく知っていると思いますが、Swiftではこれだけでプログラムが完成です。
+入出力や文字列処理のような機能のために、別のライブラリをインポートする必要はありません。
+グローバルスコープで書かれたコードをプログラムのエントリポイントにするための`main()`関数は必要ありません。
+また、すべての文の最後にセミコロン`;`を記述する必要もありません。
 
-This tour gives you enough information to start writing code in Swift by showing you how to accomplish a variety of programming tasks. Don’t worry if you don’t understand something—everything introduced in this tour is explained in detail in the rest of this book.
+このツアーでは、様々なプログラミングタスクを達成する方法を示すことで、Swift でコードを書き始めるために十分な情報を提供します。このツアーで紹介されたことはすべて、この本の残りの部分で詳しく説明されているので、理解できないことがあっても心配しないでください。
 
-> NOTE
+> NOTE\
 > For the best experience, open this chapter as a playground in Xcode. Playgrounds allow you to edit the code listings and see the result immediately.
 > [Download Playground]()
 
 # Simple Values
 
-Use let to make a constant and var to make a variable. The value of a constant doesn’t need to be known at compile time, but you must assign it a value exactly once. This means you can use constants to name a value that you determine once but use in many places.
+定数を作るにはlet、変数を作るにはvarを使用します。定数の値はコンパイル時に知る必要はありませんが、正確に一度だけ値を代入する必要があります。つまり、定数を使って、一度決めた値をいろいろなところで使うような名前をつけることができるのです。
 
 ```Swift
 var myVariable = 42
@@ -23,9 +26,9 @@ myVariable = 50
 let myConstant = 42
 ```
 
-A constant or variable must have the same type as the value you want to assign to it. However, you don’t always have to write the type explicitly. Providing a value when you create a constant or variable lets the compiler infer its type. In the example above, the compiler infers that myVariable is an integer because its initial value is an integer.
+定数や変数は、代入したい値と同じ型でなければなりません。しかし、必ずしも明示的に型を書く必要はない。定数や変数を作るときに値を与えると、コンパイラがその型を推論してくれます。上の例では、初期値が整数なので、コンパイラーはmyVariableが整数であると推論します。
 
-If the initial value doesn’t provide enough information (or if isn’t an initial value), specify the type by writing it after the variable, separated by a colon.
+初期値で十分な情報が得られない場合（あるいは初期値でない場合）、変数の後にコロンで区切って型を指定します。
 
 ```Swift
 let implicitInteger = 70
@@ -36,7 +39,7 @@ let explicitDouble: Double = 70
 > EXPERIMENT
 > Create a constant with an explicit type of Float and a value of 4.
 
-Values are never implicitly converted to another type. If you need to convert a value to a different type, explicitly make an instance of the desired type.
+値が暗黙のうちに別の型に変換されることはありません。もし値を別の型に変換する必要がある場合は、明示的に目的の型のインスタンスを作成してください。
 
 ```Swift
 let label = "The width is "
@@ -47,7 +50,7 @@ let widthLabel = label + String(width)
 > EXPERIMENT
 > Try removing the conversion to String from the last line. What error do you get?
 
-There’s an even simpler way to include values in strings: Write the value in parentheses, and write a backslash (\) before the parentheses. For example:
+文字列に値を含めるには、さらに簡単な方法がある。値を括弧で囲み、括弧の前にバックスラッシュ(\)を書きます。例えば
 
 ```Swift
 let apples = 3
@@ -59,7 +62,7 @@ let fruitSummary = "I have \(apples + oranges) pieces of fruit."
 > EXPERIMENT
 > Use \() to include a floating-point calculation in a string and to include someone’s name in a greeting.
 
-Use three double quotation marks (""") for strings that take up multiple lines. Indentation at the start of each quoted line is removed, as long as it matches the indentation of the closing quotation marks. For example:
+複数行に渡る文字列には、3つのダブルクォーテーション("")を使用します。各引用符の行頭の字下げは、閉じる引用符の字下げと一致する限り、削除されます。例えば
 
 ```Swift
 let quotation = """
@@ -68,7 +71,7 @@ And then I said "I have \(apples + oranges) pieces of fruit."
 """
 ```
 
-Create arrays and dictionaries using brackets ([]), and access their elements by writing the index or key in brackets. A comma is allowed after the last element.
+配列や辞書を括弧（[]）で作成し、その要素にアクセスするには、括弧内にインデックスまたはキーを記述します。最後の要素の後にカンマを書くことができる。
 
 ```Swift
 var shoppingList = ["catfish", "water", "tulips"]
@@ -81,21 +84,21 @@ var occupations = [
 occupations["Jayne"] = "Public Relations"
 ```
 
-Arrays automatically grow as you add elements.
+配列は、要素を追加すると自動的に大きくなります。
 
 ```Swift
 shoppingList.append("blue paint")
 print(shoppingList)
 ```
 
-To create an empty array or dictionary, use the initializer syntax.
+空の配列や辞書を作成するには、初期化構文を使用します。
 
 ```Swift
 let emptyArray: [String] = []
 let emptyDictionary: [String: Float] = [:]
 ```
 
-If type information can be inferred, you can write an empty array as [] and an empty dictionary as [:]—for example, when you set a new value for a variable or pass an argument to a function.
+型情報を推測できる場合は、変数に新しい値を設定するときや関数に引数を渡すときなど、空の配列を[]、空の辞書を[:]と記述することができます。
 
 ```Swift
 shoppingList = []
@@ -104,7 +107,7 @@ occupations = [:]
 
 # Control Flow
 
-Use if and switch to make conditionals, and use for-in, while, and repeat-while to make loops. Parentheses around the condition or loop variable are optional. Braces around the body are required.
+条件分岐にはifとswitchを、ループにはfor-in、while、repeat-whileを使用します。条件やループの変数を括弧で囲むのは任意です。本文を囲む中括弧は必須です。
 
 ```Swift
 let individualScores = [75, 43, 103, 87, 12]
@@ -120,9 +123,9 @@ print(teamScore)
 // Prints "11"
 ```
 
-In an if statement, the conditional must be a Boolean expression—this means that code such as if score { ... } is an error, not an implicit comparison to zero.
+つまり、if score { ...のようなコードは、ブール式でなければなりません。のようなコードはエラーとなり、暗黙のうちにゼロと比較されることはありません。
 
-You can use if and let together to work with values that might be missing. These values are represented as optionals. An optional value either contains a value or contains nil to indicate that a value is missing. Write a question mark (?) after the type of a value to mark the value as optional.
+ifとletを一緒に使うと、欠落している可能性のある値を処理することができます。これらの値はoptionalとして表現されます。オプショナルな値は値を含むか、値がないことを示すnilを含むかのどちらかです。値の型の後にクエスチョンマーク(?)を書くと、その値がオプショナルであることを示すことができます。
 
 ```Swift
 var optionalString: String? = "Hello"
@@ -139,9 +142,9 @@ if let name = optionalName {
 > EXPERIMENT
 > Change optionalName to nil. What greeting do you get? Add an else clause that sets a different greeting if optionalName is nil.
 
-If the optional value is nil, the conditional is false and the code in braces is skipped. Otherwise, the optional value is unwrapped and assigned to the constant after let, which makes the unwrapped value available inside the block of code.
+オプションの値が nil の場合、条件式は偽となり、中括弧の中のコードはスキップされます。そうでない場合は、オプションの値はラップされず、letの後の定数に割り当てられ、ラップされていない値がコードのブロックの内部で利用できるようになります。
 
-Another way to handle optional values is to provide a default value using the ?? operator. If the optional value is missing, the default value is used instead.
+オプションの値を扱うもう一つの方法は、?演算子を使ってデフォルト値を提供することです。オプション値がない場合、代わりにデフォルト値が使用されます。
 
 ```Swift
 let nickname: String? = nil
@@ -149,7 +152,7 @@ let fullName: String = "John Appleseed"
 let informalGreeting = "Hi \(nickname ?? fullName)"
 ```
 
-Switches support any kind of data and a wide variety of comparison operations—they aren’t limited to integers and tests for equality.
+スイッチは、あらゆる種類のデータ、多様な比較演算をサポートしています - 整数や等値性のテストに限りません。
 
 ```Swift
 let vegetable = "red pepper"
@@ -169,11 +172,11 @@ default:
 > EXPERIMENT
 > Try removing the default case. What error do you get?
 
-Notice how let can be used in a pattern to assign the value that matched the pattern to a constant.
+パターンにマッチした値を定数に代入するために、パターン内でletが使用できることに注目してください。
 
-After executing the code inside the switch case that matched, the program exits from the switch statement. Execution doesn’t continue to the next case, so you don’t need to explicitly break out of the switch at the end of each case’s code.
+マッチしたswitchケース内のコードを実行した後、プログラムはswitch文から抜けます。実行は次のケースに続かないので、各ケースのコードの最後で明示的にswitchから抜け出す必要はありません。
 
-You use for-in to iterate over items in a dictionary by providing a pair of names to use for each key-value pair. Dictionaries are an unordered collection, so their keys and values are iterated over in an arbitrary order.
+for-in は、キーと値のペアに使用する名前のペアを指定することで、辞書内の項目を反復処理するために使用します。辞書は順不同のコレクションなので、そのキーと値は任意の順序で反復処理されます。
 
 ```Swift
 let interestingNumbers = [
@@ -196,7 +199,7 @@ print(largest)
 > EXPERIMENT
 > Replace the _ with a variable name, and keep track of which kind of number was the largest.
 
-Use while to repeat a block of code until a condition changes. The condition of a loop can be at the end instead, ensuring that the loop is run at least once.
+while を使用すると、条件が変更されるまでコードのブロックを繰り返すことができます。ループの条件は、ループが少なくとも一度は実行されることを保証するために、代わりに末尾に置くことができます。
 
 ```Swift
 var n = 2
@@ -214,7 +217,7 @@ print(m)
 // Prints "128"
 ```
 
-You can keep an index in a loop by using ..< to make a range of indexes.
+..< を使ってインデックスの範囲を作ることで、ループの中でインデックスを維持することができます。
 
 ```Swift
 var total = 0
@@ -225,11 +228,11 @@ print(total)
 // Prints "6"
 ```
 
-Use ..< to make a range that omits its upper value, and use ... to make a range that includes both values.
+上の値を省略した範囲を作るには...<を、両方の値を含む範囲を作るには...を使用します。
 
 # Functions and Closures
 
-Use func to declare a function. Call a function by following its name with a list of arguments in parentheses. Use -> to separate the parameter names and types from the function’s return type.
+関数を宣言するにはfuncを使用します。関数を呼び出すには，関数名の後に括弧で引数のリストを記述する。関数の戻り値の型から引数の名前と型を分離するには -> を使用する。
 
 ```Swift
 func greet(person: String, day: String) -> String {
@@ -241,7 +244,7 @@ greet(person: "Bob", day: "Tuesday")
 > EXPERIMENT
 > Remove the day parameter. Add a parameter to include today’s lunch special in the greeting.
 
-By default, functions use their parameter names as labels for their arguments. Write a custom argument label before the parameter name, or write _ to use no argument label.
+デフォルトでは、関数は引数のラベルとして引数名を使用します。パラメータ名の前に独自の引数ラベルを記述するか、引数ラベルを使用しない場合は _ を記述します。
 
 ```Swift
 func greet(_ person: String, on day: String) -> String {
@@ -250,7 +253,7 @@ func greet(_ person: String, on day: String) -> String {
 greet("John", on: "Wednesday")
 ```
 
-Use a tuple to make a compound value—for example, to return multiple values from a function. The elements of a tuple can be referred to either by name or by number.
+タプルは、関数から複数の値を返すなど、複合的な値を作成するために使用します。タプルの要素は、名前または番号で参照することができます。
 
 ```Swift
 func calculateStatistics(scores: [Int]) -> (min: Int, max: Int, sum: Int) {
@@ -276,7 +279,7 @@ print(statistics.2)
 // Prints "120"
 ```
 
-Functions can be nested. Nested functions have access to variables that were declared in the outer function. You can use nested functions to organize the code in a function that’s long or complex.
+関数は入れ子にすることができます。ネストされた関数は、外側の関数で宣言された変数にアクセスすることができます。ネストされた関数は、長い関数や複雑な関数内のコードを整理するために使用することができます。
 
 ```Swift
 func returnFifteen() -> Int {
@@ -290,7 +293,7 @@ func returnFifteen() -> Int {
 returnFifteen()
 ```
 
-Functions are a first-class type. This means that a function can return another function as its value.
+関数はファーストクラスの型です。これは、関数が他の関数を値として返すことができることを意味します。
 
 ```Swift
 func makeIncrementer() -> ((Int) -> Int) {
@@ -303,7 +306,7 @@ var increment = makeIncrementer()
 increment(7)
 ```
 
-A function can take another function as one of its arguments.
+関数は他の関数を引数の1つとして受け取ることができます。
 
 ```Swift
 func hasAnyMatches(list: [Int], condition: (Int) -> Bool) -> Bool {
@@ -321,7 +324,7 @@ var numbers = [20, 19, 7, 12]
 hasAnyMatches(list: numbers, condition: lessThanTen)
 ```
 
-Functions are actually a special case of closures: blocks of code that can be called later. The code in a closure has access to things like variables and functions that were available in the scope where the closure was created, even if the closure is in a different scope when it’s executed—you saw an example of this already with nested functions. You can write a closure without a name by surrounding code with braces ({}). Use in to separate the arguments and return type from the body.
+関数は、実はクロージャの特殊な例で、後で呼び出すことができるコードのブロックです。クロージャのコードは、クロージャが作成されたスコープで使用されていた変数や関数にアクセスすることができ、たとえクロージャが実行されたときに別のスコープにあったとしても使用できます。クロージャは中括弧（{}）で囲むと、名前を付けずに書くことができます。in を使って、引数と戻り値の型を本体から切り離します。
 
 ```Swift
 numbers.map({ (number: Int) -> Int in
@@ -333,7 +336,7 @@ numbers.map({ (number: Int) -> Int in
 > EXPERIMENT
 > Rewrite the closure to return zero for all odd numbers.
 
-You have several options for writing closures more concisely. When a closure’s type is already known, such as the callback for a delegate, you can omit the type of its parameters, its return type, or both. Single statement closures implicitly return the value of their only statement.
+クロージャをより簡潔に記述するためのオプションがいくつかあります。デリゲートのコールバックのようにクロージャの型が既に分かっている場合、パラメータの型、戻り値の型、またはその両方を省略することができます。単一ステートメントクロージャは、暗黙のうちにその唯一のステートメントの値を返します。
 
 ```Swift
 let mappedNumbers = numbers.map({ number in 3 * number })
@@ -341,7 +344,7 @@ print(mappedNumbers)
 // Prints "[60, 57, 21, 36]"
 ```
 
-You can refer to parameters by number instead of by name—this approach is especially useful in very short closures. A closure passed as the last argument to a function can appear immediately after the parentheses. When a closure is the only argument to a function, you can omit the parentheses entirely.
+パラメータは名前ではなく番号で参照することができます。この方法は、非常に短いクロージャで特に有効です。関数の最後の引数として渡されたクロージャは、括弧の直後に表示することができます。クロージャが関数の唯一の引数である場合、括弧を完全に省略することができます。
 
 ```Swift
 let sortedNumbers = numbers.sorted { $0 > $1 }
@@ -351,7 +354,7 @@ print(sortedNumbers)
 
 # Objects and Classes
 
-Use class followed by the class’s name to create a class. A property declaration in a class is written the same way as a constant or variable declaration, except that it’s in the context of a class. Likewise, method and function declarations are written the same way.
+クラスを作成する場合は、class の後にクラス名を付けて使用します。クラスのプロパティ宣言は、定数や変数の宣言と同じように書かれます。同様に、メソッドや関数の宣言も同じように記述します。
 
 ```Swift
 class Shape {
@@ -365,7 +368,7 @@ class Shape {
 > EXPERIMENT
 > Add a constant property with let, and add another method that takes an argument.
 
-Create an instance of a class by putting parentheses after the class name. Use dot syntax to access the properties and methods of the instance.
+クラス名の後に括弧を付けて、クラスのインスタンスを作成します。インスタンスのプロパティとメソッドにアクセスするには、ドット構文を使用します。
 
 ```Swift
 var shape = Shape()
@@ -373,7 +376,7 @@ shape.numberOfSides = 7
 var shapeDescription = shape.simpleDescription()
 ```
 
-This version of the Shape class is missing something important: an initializer to set up the class when an instance is created. Use init to create one.
+このバージョンのShapeクラスには、インスタンス生成時にクラスをセットアップするイニシャライザーという重要なものが欠けています。initを使用して作成します。
 
 ```Swift
 class NamedShape {
@@ -390,13 +393,13 @@ class NamedShape {
 }
 ```
 
-Notice how self is used to distinguish the name property from the name argument to the initializer. The arguments to the initializer are passed like a function call when you create an instance of the class. Every property needs a value assigned—either in its declaration (as with numberOfSides) or in the initializer (as with name).
+nameプロパティとイニシャライザのname引数を区別するためにselfが使われていることに注目してください。イニシャライザーの引数は、クラスのインスタンスを生成する際に、関数呼び出しのように渡されます。すべてのプロパティには値を割り当てる必要があります。これは、（numberOfSidesのように）その宣言で、または（nameのように）イニシャライザで行います。
 
-Use deinit to create a deinitializer if you need to perform some cleanup before the object is deallocated.
+オブジェクトが解放される前に何らかのクリーンアップを行う必要がある場合は、deinit を使用して初期化子を作成します。
 
-Subclasses include their superclass name after their class name, separated by a colon. There’s no requirement for classes to subclass any standard root class, so you can include or omit a superclass as needed.
+サブクラスは、クラス名の後にコロンで区切ってそのスーパークラス名を含めます。クラスは標準的なルートクラスをサブクラス化する必要はありませんので、必要に応じてスーパークラスを含めたり省略したりすることができます。
 
-Methods on a subclass that override the superclass’s implementation are marked with override—overriding a method by accident, without override, is detected by the compiler as an error. The compiler also detects methods with override that don’t actually override any method in the superclass.
+スーパークラスの実装をオーバーライドするサブクラスのメソッドはオーバーライドでマークされます。オーバーライドせずに誤ってメソッドをオーバーライドすると、コンパイラーによってエラーとして検出されます。コンパイラは、実際にはスーパークラスのどのメソッドもオーバーライドしていないオーバーライド付きのメソッドも検出します。
 
 ```Swift
 class Square: NamedShape {
@@ -424,7 +427,7 @@ test.simpleDescription()
 > EXPERIMENT
 > Make another subclass of NamedShape called Circle that takes a radius and a name as arguments to its initializer. Implement an area() and a simpleDescription() method on the Circle class.
 
-In addition to simple properties that are stored, properties can have a getter and a setter.
+保存される単純なプロパティに加えて、プロパティはゲッターとセッターを持つことができます。
 
 ```Swift
 class EquilateralTriangle: NamedShape {
@@ -457,14 +460,14 @@ print(triangle.sideLength)
 // Prints "3.3000000000000003"
 ```
 
-In the setter for perimeter, the new value has the implicit name newValue. You can provide an explicit name in parentheses after set.
+perimeterのセッターでは、新しい値は暗黙のうちにnewValueという名前を持っています。setの後の括弧の中に明示的な名前を指定することができます。
 
-Notice that the initializer for the EquilateralTriangle class has three different steps:
+EquilateralTriangleクラスのイニシャライザーには3つの異なるステップがあることに注意してください。
 
-Setting the value of properties that the subclass declares.
-Calling the superclass’s initializer.
-Changing the value of properties defined by the superclass. Any additional setup work that uses methods, getters, or setters can also be done at this point.
-If you don’t need to compute the property but still need to provide code that’s run before and after setting a new value, use willSet and didSet. The code you provide is run any time the value changes outside of an initializer. For example, the class below ensures that the side length of its triangle is always the same as the side length of its square.
+サブクラスが宣言しているプロパティの値を設定する。
+スーパークラスのイニシャライザーを呼び出す。
+スーパークラスで定義されたプロパティの値を変更する。メソッド、ゲッター、セッターを使用する追加の設定作業も、この時点で行うことができます。
+プロパティを計算する必要はないが、新しい値を設定する前と後に実行されるコードを提供する必要がある場合は、willSet と didSet を使用します。提供されたコードは、イニシャライザ以外で値が変更されたときにいつでも実行されます。たとえば、以下のクラスは、三角形の辺の長さと四角形の辺の長さが常に同じになるようにします。
 
 ```Swift
 class TriangleAndSquare {
@@ -493,13 +496,17 @@ print(triangleAndSquare.triangle.sideLength)
 // Prints "50.0"
 ```
 
-When working with optional values, you can write ? before operations like methods, properties, and subscripting. If the value before the ? is nil, everything after the ? is ignored and the value of the whole expression is nil. Otherwise, the optional value is unwrapped, and everything after the ? acts on the unwrapped value. In both cases, the value of the whole expression is an optional value.
+オプションの値を扱う場合、メソッドやプロパティ、添え字などの操作の前に「? の前の値が nil の場合、?の後のすべては無視され、式全体の値は nil になります。そうでない場合は、オプションの値がラップ解除され、?以降のすべてがラップ解除された値に対して動作します。どちらの場合も、式全体の値はオプショナルな値である。
 
+```Swift
 let optionalSquare: Square? = Square(sideLength: 2.5, name: "optional square")
 let sideLength = optionalSquare?.sideLength
+```
+
+# 列挙型と構造体
 Enumerations and Structures
 
-Use enum to create an enumeration. Like classes and all other named types, enumerations can have methods associated with them.
+列挙を作成するにはenumを使用します。クラスや他のすべての名前付き型と同様に、列挙型はそれに関連するメソッドを持つことができます。
 
 ```Swift
 enum Rank: Int {
@@ -526,12 +533,12 @@ let ace = Rank.ace
 let aceRawValue = ace.rawValue
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Write a function that compares two Rank values by comparing their raw values.
 
-Write a function that compares two Rank values by comparing their raw values.
-By default, Swift assigns the raw values starting at zero and incrementing by one each time, but you can change this behavior by explicitly specifying values. In the example above, Ace is explicitly given a raw value of 1, and the rest of the raw values are assigned in order. You can also use strings or floating-point numbers as the raw type of an enumeration. Use the rawValue property to access the raw value of an enumeration case.
+デフォルトでは、Swiftはゼロから始まり、毎回1ずつ増加する生の値を割り当てますが、明示的に値を指定することでこの動作を変更することができます。上記の例では、Ace には明示的に生の値である 1 が与えられ、残りの生の値は順番に割り当てられます。列挙型の生の型として、文字列や浮動小数点数を使用することもできます。列挙ケースの生の値にアクセスするには、rawValue プロパティを使用します。
 
-Use the init?(rawValue:) initializer to make an instance of an enumeration from a raw value. It returns either the enumeration case matching the raw value or nil if there’s no matching Rank.
+生の値から列挙型のインスタンスを作成するには、init?(rawValue:)イニシャライザを使用します。これは、生の値に一致する列挙ケースか、一致するRankがない場合はnilを返す。
 
 ```Swift
 if let convertedRank = Rank(rawValue: 3) {
@@ -539,7 +546,7 @@ if let convertedRank = Rank(rawValue: 3) {
 }
 ```
 
-The case values of an enumeration are actual values, not just another way of writing their raw values. In fact, in cases where there isn’t a meaningful raw value, you don’t have to provide one.
+列挙のケース値は実際の値であり、その生の値の別の書き方ではありません。実際、意味のある生の値がない場合は、提供する必要はない。
 
 ```Swift
 enum Suit {
@@ -562,12 +569,12 @@ let hearts = Suit.hearts
 let heartsDescription = hearts.simpleDescription()
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Add a color() method to Suit that returns “black” for spades and clubs, and returns “red” for hearts and diamonds.
 
-Add a color() method to Suit that returns “black” for spades and clubs, and returns “red” for hearts and diamonds.
-Notice the two ways that the hearts case of the enumeration is referred to above: When assigning a value to the hearts constant, the enumeration case Suit.hearts is referred to by its full name because the constant doesn’t have an explicit type specified. Inside the switch, the enumeration case is referred to by the abbreviated form .hearts because the value of self is already known to be a suit. You can use the abbreviated form anytime the value’s type is already known.
+上記の列挙のheartsのケースの参照方法が2通りあることに注目してください。定数 hearts に値を代入するとき、定数 Suit.hearts は明示的な型が指定されていないため、フルネームで参照されます。switchの内部では、selfの値がすでにスーツであることが分かっているため、列挙ケースは.heartsという省略形で参照されます。値の型が既知であれば、いつでも省略形を使うことができます。
 
-If an enumeration has raw values, those values are determined as part of the declaration, which means every instance of a particular enumeration case always has the same raw value. Another choice for enumeration cases is to have values associated with the case—these values are determined when you make the instance, and they can be different for each instance of an enumeration case. You can think of the associated values as behaving like stored properties of the enumeration case instance. For example, consider the case of requesting the sunrise and sunset times from a server. The server either responds with the requested information, or it responds with a description of what went wrong.
+列挙に生の値がある場合、それらの値は宣言の一部として決定されます。つまり、特定の列挙ケースのすべてのインスタンスは、常に同じ生の値を持つことになります。この値はインスタンスを作成するときに決定され、列挙ケースの各インスタンスで異なる値にすることができる。関連する値は、列挙ケース・インスタンスの保存されたプロパティのように振る舞うことができると考えることができる。例えば、日の出と日の入りの時刻をサーバに要求する場合を考えてみよう。サーバーは要求された情報で応答するか、何が問題だったかの説明で応答する。
 
 ```Swift
 enum ServerResponse {
@@ -587,12 +594,12 @@ case let .failure(message):
 // Prints "Sunrise is at 6:00 am and sunset is at 8:09 pm."
 ```
 
-EXPERIMENT
+> EXPERIMENT \
+> Add a third case to ServerResponse and to the switch.
 
-Add a third case to ServerResponse and to the switch.
-Notice how the sunrise and sunset times are extracted from the ServerResponse value as part of matching the value against the switch cases.
+スイッチケースと値を照合する際に、ServerResponseの値から日の出と日の入りの時刻が抽出されていることに注目してください。
 
-Use struct to create a structure. Structures support many of the same behaviors as classes, including methods and initializers. One of the most important differences between structures and classes is that structures are always copied when they’re passed around in your code, but classes are passed by reference.
+構造体を作成するには、struct を使用します。構造体は、メソッドやイニシャライザなど、クラスと同じ動作の多くをサポートしています。構造体とクラスの最も重要な違いの1つは、構造体はコード内で渡されるときに常にコピーされますが、クラスは参照によって渡されることです。
 
 ```Swift
 struct Card {
@@ -606,12 +613,12 @@ let threeOfSpades = Card(rank: .three, suit: .spades)
 let threeOfSpadesDescription = threeOfSpades.simpleDescription()
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Write a function that returns an array containing a full deck of cards, with one card of each combination of rank and suit.
 
-Write a function that returns an array containing a full deck of cards, with one card of each combination of rank and suit.
-Protocols and Extensions
+# Protocols and Extensions
 
-Use protocol to declare a protocol.
+protocolを使用してプロトコルを宣言する。
 
 ```Swift
 protocol ExampleProtocol {
@@ -620,7 +627,7 @@ protocol ExampleProtocol {
 }
 ```
 
-Classes, enumerations, and structs can all adopt protocols.
+クラス、列挙型、構造体はすべてプロトコルを採用することができます。
 
 ```Swift
 class SimpleClass: ExampleProtocol {
@@ -645,12 +652,12 @@ b.adjust()
 let bDescription = b.simpleDescription
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Add another requirement to ExampleProtocol. What changes do you need to make to SimpleClass and SimpleStructure so that they still conform to the protocol?
 
-Add another requirement to ExampleProtocol. What changes do you need to make to SimpleClass and SimpleStructure so that they still conform to the protocol?
-Notice the use of the mutating keyword in the declaration of SimpleStructure to mark a method that modifies the structure. The declaration of SimpleClass doesn’t need any of its methods marked as mutating because methods on a class can always modify the class.
+SimpleStructureの宣言で、構造体を変更するメソッドをマークするためにmutatingキーワードを使用していることに注目してください。クラスのメソッドは常にクラスを変更することができるので、SimpleClassの宣言は、変異としてマークされたそのメソッドのいずれかを必要としません。
 
-Use extension to add functionality to an existing type, such as new methods and computed properties. You can use an extension to add protocol conformance to a type that’s declared elsewhere, or even to a type that you imported from a library or framework.
+拡張機能を使用して、新しいメソッドや計算されたプロパティなど、既存の型に機能を追加します。拡張機能を使用すると、他の場所で宣言された型や、ライブラリやフレームワークからインポートした型にプロトコル適合性を追加することができます。
 
 ```Swift
 extension Int: ExampleProtocol {
@@ -665,10 +672,10 @@ print(7.simpleDescription)
 // Prints "The number 7"
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Write an extension for the Double type that adds an absoluteValue property.
 
-Write an extension for the Double type that adds an absoluteValue property.
-You can use a protocol name just like any other named type—for example, to create a collection of objects that have different types but that all conform to a single protocol. When you work with values whose type is a protocol type, methods outside the protocol definition aren’t available.
+例えば、異なる型を持つが、すべてが単一のプロトコルに準拠するオブジェクトのコレクションを作成するために、他の名前付き型と同様にプロトコル名を使用することができます。プロトコルの型を持つ値を扱う場合、プロトコルの定義外のメソッドは使用できません。
 
 ```Swift
 let protocolValue: ExampleProtocol = a
@@ -677,11 +684,11 @@ print(protocolValue.simpleDescription)
 // print(protocolValue.anotherProperty)  // Uncomment to see the error
 ```
 
-Even though the variable protocolValue has a runtime type of SimpleClass, the compiler treats it as the given type of ExampleProtocol. This means that you can’t accidentally access methods or properties that the class implements in addition to its protocol conformance.
+変数 protocolValue の実行時型が SimpleClass であっても、コンパイラはそれを ExampleProtocol という与えられた型として扱います。つまり、そのクラスのプロトコル適合性に加えて、そのクラスが実装しているメソッドやプロパティに誤ってアクセスすることができないのです。
 
-Error Handling
+# Error Handling
 
-You represent errors using any type that adopts the Error protocol.
+Errorプロトコルを採用した任意の型を使用してエラーを表現することができます。
 
 ```Swift
 enum PrinterError: Error {
@@ -691,7 +698,7 @@ enum PrinterError: Error {
 }
 ```
 
-Use throw to throw an error and throws to mark a function that can throw an error. If you throw an error in a function, the function returns immediately and the code that called the function handles the error.
+エラーを投げるにはthrowを、エラーを投げることができる関数をマークするにはthrowsを使用します。関数内でエラーを投げると、その関数はすぐに戻り、その関数を呼び出したコードがエラーを処理します。
 
 ```Swift
 func send(job: Int, toPrinter printerName: String) throws -> String {
@@ -702,7 +709,7 @@ func send(job: Int, toPrinter printerName: String) throws -> String {
 }
 ```
 
-There are several ways to handle errors. One way is to use do-catch. Inside the do block, you mark code that can throw an error by writing try in front of it. Inside the catch block, the error is automatically given the name error unless you give it a different name.
+エラーを処理する方法はいくつかあります。ひとつは、do-catchを使う方法です。doブロックの中では、エラーを投げる可能性のあるコードの前にtryを記述してマークします。catchブロックの中では、あなたが別の名前を与えない限り、エラーは自動的にerrorという名前になります。
 
 ```Swift
 do {
@@ -714,10 +721,10 @@ do {
 // Prints "Job sent"
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Change the printer name to "Never Has Toner", so that the send(job:toPrinter:) function throws an error.
 
-Change the printer name to "Never Has Toner", so that the send(job:toPrinter:) function throws an error.
-You can provide multiple catch blocks that handle specific errors. You write a pattern after catch just as you do after case in a switch.
+特定のエラーを処理するcatchブロックを複数用意することができます。switchのcaseの後と同じように、catchの後にパターンを書きます。
 
 ```Swift
 do {
@@ -733,17 +740,17 @@ do {
 // Prints "Job sent"
 ```
 
-EXPERIMENT
+> EXPERIMENT\
+> Add code to throw an error inside the do block. What kind of error do you need to throw so that the error is handled by the first catch block? What about the second and third blocks?
 
-Add code to throw an error inside the do block. What kind of error do you need to throw so that the error is handled by the first catch block? What about the second and third blocks?
-Another way to handle errors is to use try? to convert the result to an optional. If the function throws an error, the specific error is discarded and the result is nil. Otherwise, the result is an optional containing the value that the function returned.
+エラーを処理するもう一つの方法は、try?を使って結果をオプショナルに変換することです。関数がエラーを投げる場合、特定のエラーは破棄され、結果はnilになります。そうでなければ、結果は関数が返した値を含むオプショナルになります。
 
 ```Swift
 let printerSuccess = try? send(job: 1884, toPrinter: "Mergenthaler")
 let printerFailure = try? send(job: 1885, toPrinter: "Never Has Toner")
 ```
 
-Use defer to write a block of code that’s executed after all other code in the function, just before the function returns. The code is executed regardless of whether the function throws an error. You can use defer to write setup and cleanup code next to each other, even though they need to be executed at different times.
+deferは、関数内の他のすべてのコードの後で、関数が戻る直前に実行されるコードのブロックを記述するために使用します。このコードは、関数がエラーを投げるかどうかに関係なく実行されます。defer を使用すると、セットアップとクリーンアップのコードをそれぞれ別のタイミングで実行する必要があるにもかかわらず、隣り合わせに記述することができます。
 
 ```Swift
 var fridgeIsOpen = false
@@ -763,9 +770,9 @@ print(fridgeIsOpen)
 // Prints "false"
 ```
 
-Generics
+# Generics
 
-Write a name inside angle brackets to make a generic function or type.
+山括弧の中に名前を書くと、汎用的な関数や型になる。
 
 ```Swift
 func makeArray<Item>(repeating item: Item, numberOfTimes: Int) -> [Item] {
@@ -778,7 +785,7 @@ func makeArray<Item>(repeating item: Item, numberOfTimes: Int) -> [Item] {
 makeArray(repeating: "knock", numberOfTimes: 4)
 ```
 
-You can make generic forms of functions and methods, as well as classes, enumerations, and structures.
+関数やメソッドのほか、クラス、列挙、構造体の総称を作ることができます。
 
 ```Swift
 // Reimplement the Swift standard library's optional type
@@ -790,7 +797,7 @@ var possibleInteger: OptionalValue<Int> = .none
 possibleInteger = .some(100)
 ```
 
-Use where right before the body to specify a list of requirements—for example, to require the type to implement a protocol, to require two types to be the same, or to require a class to have a particular superclass.
+例えば、あるプロトコルを実装した型であること、2つの型が同じであること、特定のスーパークラスを持つクラスであること、などを指定することができます。
 
 ```Swift
 func anyCommonElements<T: Sequence, U: Sequence>(_ lhs: T, _ rhs: U) -> Bool
@@ -808,6 +815,7 @@ func anyCommonElements<T: Sequence, U: Sequence>(_ lhs: T, _ rhs: U) -> Bool
 anyCommonElements([1, 2, 3], [3])
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Modify the anyCommonElements(_:_:) function to make a function that returns an array of the elements that any two sequences have in common.
-Writing <T: Equatable> is the same as writing <T> ... where T: Equatable.
+
+<T: Equatable>と書くことは、<T> ...と書くことと同じで、ここでT: Equatableです。
