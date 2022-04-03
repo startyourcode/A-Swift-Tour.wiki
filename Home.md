@@ -742,8 +742,8 @@ let bDescription = b.simpleDescription
 `SimpleStructure`構造体の宣言において、インスタンスのプロパティを変更するメソッドに`mutating`キーワードをマークしていることに注目してください。
 クラスのメソッドは常に、そのインスタンスを変更できるので、`SimpleClass`クラスの宣言ではメソッドに`mutating`キーワードはありません。
 
-エクステンションを使用すると、メソッドや計算プロパティなどの新たな機能を既存の型に追加できます。
-さらに、他の場所で宣言された型や、ライブラリやフレームワークからインポートした型にプロトコル適合性を追加することもできます。
+エクステンションは、既存の型にメソッドや計算プロパティなどの新たな機能を追加します。
+エクステンションを使用すれば「他の場所で宣言された型」や「ライブラリまたはフレームワークからインポートした型」を新しいプロトコルに準拠させることもできます。
 
 ```Swift
 extension Int: ExampleProtocol {
@@ -761,7 +761,8 @@ print(7.simpleDescription)
 > EXPERIMENT\
 > Write an extension for the Double type that adds an absoluteValue property.
 
-例えば、異なる型を持つが、すべてが単一のプロトコルに準拠するオブジェクトのコレクションを作成するために、他の名前付き型と同様にプロトコル名を使用することができます。プロトコルの型を持つ値を扱う場合、プロトコルの定義外のメソッドは使用できません。
+例えば、プロトコルを型として使用することによって、「各要素の型は異なるが、すべてがひとつのプロトコルに準拠するオブジェクト」のコレクションを作成できます。
+プロトコル型の値を扱う場合、そのプロトコル以外で定義されたメソッドは使用できません。
 
 ```Swift
 let protocolValue: ExampleProtocol = a
@@ -770,11 +771,13 @@ print(protocolValue.simpleDescription)
 // print(protocolValue.anotherProperty)  // Uncomment to see the error
 ```
 
-変数 protocolValue の実行時型が SimpleClass であっても、コンパイラはそれを ExampleProtocol という与えられた型として扱います。つまり、そのクラスのプロトコル適合性に加えて、そのクラスが実装しているメソッドやプロパティに誤ってアクセスすることができないのです。
+実行時に変数`protocolValue`の型が`SimpleClass`クラスであっても、コンパイラはそれを`ExampleProtocol`型として扱います。
+つまり、プロトコル要件を超えて、そのクラスが実装しているメソッドやプロパティにアクセスすることができません。
 
-# Error Handling
+# エラー対処
+`Error Handling`
 
-Errorプロトコルを採用した任意の型を使用してエラーを表現することができます。
+`Error`プロトコルを採用した任意の型を使用して、エラー状況を表現することができます。
 
 ```Swift
 enum PrinterError: Error {
@@ -784,7 +787,9 @@ enum PrinterError: Error {
 }
 ```
 
-エラーを投げるにはthrowを、エラーを投げることができる関数をマークするにはthrowsを使用します。関数内でエラーを投げると、その関数はすぐに戻り、その関数を呼び出したコードがエラーを処理します。
+エラーを投げるには`throw`キーワードを、エラーを投げる関数を定義するには`throws`をマークします。
+関数内でエラーを投げると、その関数は即座に停止します。
+そして、その関数の呼び出し側のコードでエラーに対処します。
 
 ```Swift
 func send(job: Int, toPrinter printerName: String) throws -> String {
@@ -795,7 +800,10 @@ func send(job: Int, toPrinter printerName: String) throws -> String {
 }
 ```
 
-エラーを処理する方法はいくつかあります。ひとつは、do-catchを使う方法です。doブロックの中では、エラーを投げる可能性のあるコードの前にtryを記述してマークします。catchブロックの中では、あなたが別の名前を与えない限り、エラーは自動的にerrorという名前になります。
+エラーに対処する方法はいくつかあります。
+ひとつは、`do-catch`ブロックを使う方法です。
+`do`ブロックの中では、エラーを投げる可能性のあるコードの直前に`try`をマークします。
+なお、`catch`ブロックの中では「何か別の名前」を設定しない限り、エラーは自動的に`error`という名前でアクセスできます。
 
 ```Swift
 do {
@@ -810,7 +818,8 @@ do {
 > EXPERIMENT\
 > Change the printer name to "Never Has Toner", so that the send(job:toPrinter:) function throws an error.
 
-特定のエラーを処理するcatchブロックを複数用意することができます。switchのcaseの後と同じように、catchの後にパターンを書きます。
+エラー状況に応じて個別の方法で対処するために、複数の`catch`ブロックを用意できます。
+`switch`の`case`の後と同じように、`catch`の後にパターンを書きます。
 
 ```Swift
 do {
@@ -829,14 +838,18 @@ do {
 > EXPERIMENT\
 > Add code to throw an error inside the do block. What kind of error do you need to throw so that the error is handled by the first catch block? What about the second and third blocks?
 
-エラーを処理するもう一つの方法は、try?を使って結果をオプショナルに変換することです。関数がエラーを投げる場合、特定のエラーは破棄され、結果はnilになります。そうでなければ、結果は関数が返した値を含むオプショナルになります。
+もうひとつのエラー対処方法は、疑問符付きの`try?`キーワードを使って「結果をオプショナルにする」ことです。
+この方法では、関数がエラーを投げると、エラー毎の状況は破棄されて結果が`nil`になります。
+エラーが発生しなかった場合、結果は「関数が返した値をラップしたオプショナル」になります。
 
 ```Swift
 let printerSuccess = try? send(job: 1884, toPrinter: "Mergenthaler")
 let printerFailure = try? send(job: 1885, toPrinter: "Never Has Toner")
 ```
 
-deferは、関数内の他のすべてのコードの後で、関数が戻る直前に実行されるコードのブロックを記述するために使用します。このコードは、関数がエラーを投げるかどうかに関係なく実行されます。defer を使用すると、セットアップとクリーンアップのコードをそれぞれ別のタイミングで実行する必要があるにもかかわらず、隣り合わせに記述することができます。
+`defer`キーワードは、関数内のすべてのコードが実行された後で「呼び出し側に制御が戻る直前に実行したいコード」を記述するために使用します。
+`defer`ブロックのコードは、関数がエラーを投げるかどうかに関係なく実行されます。
+セットアップとクリーンアップのコードはそれぞれ別のタイミングで実行されますが、`defer`ブロックを使用すれば、これらを隣り合わせに記述できます。
 
 ```Swift
 var fridgeIsOpen = false
@@ -856,9 +869,10 @@ print(fridgeIsOpen)
 // Prints "false"
 ```
 
-# Generics
+# ジェネリクス
+`Generics`
 
-山括弧の中に名前を書くと、汎用的な関数や型になる。
+山括弧`<>`の中に名前を指定することによって、汎用的（ジェネリック）な関数や型を宣言できます。
 
 ```Swift
 func makeArray<Item>(repeating item: Item, numberOfTimes: Int) -> [Item] {
@@ -871,7 +885,7 @@ func makeArray<Item>(repeating item: Item, numberOfTimes: Int) -> [Item] {
 makeArray(repeating: "knock", numberOfTimes: 4)
 ```
 
-関数やメソッドのほか、クラス、列挙、構造体の総称を作ることができます。
+関数やメソッド以外にも、クラスや列挙型、構造体もジェネリックにできます。
 
 ```Swift
 // Reimplement the Swift standard library's optional type
@@ -883,7 +897,8 @@ var possibleInteger: OptionalValue<Int> = .none
 possibleInteger = .some(100)
 ```
 
-例えば、あるプロトコルを実装した型であること、2つの型が同じであること、特定のスーパークラスを持つクラスであること、などを指定することができます。
+`where`句を使って、ボディの直前に要件のリストを指定できます。
+例えば、「あるプロトコルを実装した型である」こと、「2つの型が同じである」こと、「特定のスーパークラスを持つクラスである」こと、などを指定できます。
 
 ```Swift
 func anyCommonElements<T: Sequence, U: Sequence>(_ lhs: T, _ rhs: U) -> Bool
@@ -904,4 +919,4 @@ anyCommonElements([1, 2, 3], [3])
 > EXPERIMENT\
 > Modify the anyCommonElements(_:_:) function to make a function that returns an array of the elements that any two sequences have in common.
 
-<T: Equatable>と書くことは、<T> ...と書くことと同じで、ここでT: Equatableです。
+`<T: Equatable>`は、`<T> ... where T: Equatable`と同じ意味です。
