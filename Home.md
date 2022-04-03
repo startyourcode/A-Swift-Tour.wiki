@@ -1,3 +1,4 @@
+# A Swift Tour
 新しい言語のプログラムをはじめて実行する際は、画面に`"Hello, world!"`を表示する伝統がありますが、 Swiftはこれを1行で完了できます。
 
 ```Swift
@@ -571,7 +572,8 @@ let sideLength = optionalSquare?.sideLength
 # 列挙型と構造体
 _Enumerations and Structures_
 
-列挙を作成するにはenumを使用します。クラスや他のすべての名前付き型と同様に、列挙型はそれに関連するメソッドを持つことができます。
+列挙型を作成するには`enum`キーワードを使用します。
+クラスや他のあらゆる型と同様に、列挙型にもメソッドを定義できます。
 
 ```Swift
 enum Rank: Int {
@@ -601,9 +603,13 @@ let aceRawValue = ace.rawValue
 > EXPERIMENT\
 > Write a function that compares two Rank values by comparing their raw values.
 
-デフォルトでは、Swiftはゼロから始まり、毎回1ずつ増加する生の値を割り当てますが、明示的に値を指定することでこの動作を変更することができます。上記の例では、Ace には明示的に生の値である 1 が与えられ、残りの生の値は順番に割り当てられます。列挙型の生の型として、文字列や浮動小数点数を使用することもできます。列挙ケースの生の値にアクセスするには、rawValue プロパティを使用します。
+原則として、Swiftでは列挙型に「`0`から始まり1ずつ増分する未加工値」を割り当てますが、明示的に値を指定することもできます。
+上記の例では、`Ace`には明示的に未加工値`1`が与えられ、残りには1ずつ増分した未加工値が順に割り当てられます。
+列挙型の未加工値の型として、文字列や浮動小数点数を使用することもできます。
+列挙ケースの未加工値にアクセスするには、`rawValue`プロパティを使用します。
 
-生の値から列挙型のインスタンスを作成するには、init?(rawValue:)イニシャライザを使用します。これは、生の値に一致する列挙ケースか、一致するRankがない場合はnilを返す。
+未加工値を指定して列挙型のインスタンスを作成するには、`init?(rawValue:)`イニシャライザを使用します。
+このイニシャライザは「指定した未加工値に一致する列挙ケース」を作成できますが、一致する`Rank`がなかった場合は`nil`を返します。
 
 ```Swift
 if let convertedRank = Rank(rawValue: 3) {
@@ -611,7 +617,8 @@ if let convertedRank = Rank(rawValue: 3) {
 }
 ```
 
-列挙のケース値は実際の値であり、その生の値の別の書き方ではありません。実際、意味のある生の値がない場合は、提供する必要はない。
+列挙ケースこそが実際の値であり、その未加工値を別の方法で示しているわけではありません。
+事実として、未加工値は不要なら提供しなくても構いません。
 
 ```Swift
 enum Suit {
@@ -637,9 +644,18 @@ let heartsDescription = hearts.simpleDescription()
 > EXPERIMENT\
 > Add a color() method to Suit that returns “black” for spades and clubs, and returns “red” for hearts and diamonds.
 
-上記の列挙のheartsのケースの参照方法が2通りあることに注目してください。定数 hearts に値を代入するとき、定数 Suit.hearts は明示的な型が指定されていないため、フルネームで参照されます。switchの内部では、selfの値がすでにスーツであることが分かっているため、列挙ケースは.heartsという省略形で参照されます。値の型が既知であれば、いつでも省略形を使うことができます。
+上記の列挙型の`hearts`ケースを参照する方法が、2通りあることに注目してください。
+定数`hearts`に代入する値は、定数の型が明示されていないので、フルネームの`Suit.hearts`で参照しています。
+一方で、`switch`の内部では`self`の値がすでに`Suit`型であることが分かっています。
+そのため、列挙ケースは`.hearts`という省略形で参照できます。
+値の型が推論可能であれば、いつでもこのようにして記述を省略できます。
 
-列挙に生の値がある場合、それらの値は宣言の一部として決定されます。つまり、特定の列挙ケースのすべてのインスタンスは、常に同じ生の値を持つことになります。この値はインスタンスを作成するときに決定され、列挙ケースの各インスタンスで異なる値にすることができる。関連する値は、列挙ケース・インスタンスの保存されたプロパティのように振る舞うことができると考えることができる。例えば、日の出と日の入りの時刻をサーバに要求する場合を考えてみよう。サーバーは要求された情報で応答するか、何が問題だったかの説明で応答する。
+列挙型の未加工値は、宣言の一部として決定されます。
+つまり、特定の列挙ケースを示すすべてのインスタンスは、常に同じ未加工値です。
+対照的に、関連値はインスタンスを作成するときに決定されますが、列挙ケースのインスタンス毎に異なる値にすることができます。
+関連値は、列挙ケースのインスタンスにおける格納プロパティのように振る舞うと考えることができます。
+例えば、「日の出と日の入りの時刻」をサーバに要求する場合を考えてみます。
+サーバーは「要求された情報」か、あるいは「何が問題だったかの説明」を応答します。
 
 ```Swift
 enum ServerResponse {
@@ -662,9 +678,11 @@ case let .failure(message):
 > EXPERIMENT \
 > Add a third case to ServerResponse and to the switch.
 
-スイッチケースと値を照合する際に、ServerResponseの値から日の出と日の入りの時刻が抽出されていることに注目してください。
+スイッチケースと値を照合する際に、`ServerResponse`の値から「日の出と日の入りの時刻」が抽出されていることに注目してください。
 
-構造体を作成するには、struct を使用します。構造体は、メソッドやイニシャライザなど、クラスと同じ動作の多くをサポートしています。構造体とクラスの最も重要な違いの1つは、構造体はコード内で渡されるときに常にコピーされますが、クラスは参照によって渡されることです。
+構造体を作成するには`struct`を使用します。
+構造体はメソッドやイニシャライザなど、クラスと同じ動作の多くをサポートしています。
+構造体とクラスの重要な違いは、構造体はコード内で代入されるときに値がコピーされますが、クラスは値ではなく参照が渡されることです。
 
 ```Swift
 struct Card {
@@ -681,9 +699,10 @@ let threeOfSpadesDescription = threeOfSpades.simpleDescription()
 > EXPERIMENT\
 > Write a function that returns an array containing a full deck of cards, with one card of each combination of rank and suit.
 
-# Protocols and Extensions
+# プロトコルとエクステンション
+`Protocols and Extensions`
 
-protocolを使用してプロトコルを宣言する。
+プロトコルを宣言するには、`protocol`キーワードを使用します。
 
 ```Swift
 protocol ExampleProtocol {
@@ -692,7 +711,7 @@ protocol ExampleProtocol {
 }
 ```
 
-クラス、列挙型、構造体はすべてプロトコルを採用することができます。
+すべてのクラスと列挙型、および構造体はプロトコルを採用できます。
 
 ```Swift
 class SimpleClass: ExampleProtocol {
@@ -720,9 +739,11 @@ let bDescription = b.simpleDescription
 > EXPERIMENT\
 > Add another requirement to ExampleProtocol. What changes do you need to make to SimpleClass and SimpleStructure so that they still conform to the protocol?
 
-SimpleStructureの宣言で、構造体を変更するメソッドをマークするためにmutatingキーワードを使用していることに注目してください。クラスのメソッドは常にクラスを変更することができるので、SimpleClassの宣言は、変異としてマークされたそのメソッドのいずれかを必要としません。
+`SimpleStructure`構造体の宣言において、インスタンスのプロパティを変更するメソッドに`mutating`キーワードをマークしていることに注目してください。
+クラスのメソッドは常に、そのインスタンスを変更できるので、`SimpleClass`クラスの宣言ではメソッドに`mutating`キーワードはありません。
 
-拡張機能を使用して、新しいメソッドや計算されたプロパティなど、既存の型に機能を追加します。拡張機能を使用すると、他の場所で宣言された型や、ライブラリやフレームワークからインポートした型にプロトコル適合性を追加することができます。
+エクステンションを使用すると、メソッドや計算プロパティなどの新たな機能を既存の型に追加できます。
+さらに、他の場所で宣言された型や、ライブラリやフレームワークからインポートした型にプロトコル適合性を追加することもできます。
 
 ```Swift
 extension Int: ExampleProtocol {
