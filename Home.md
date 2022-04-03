@@ -44,7 +44,7 @@ let implicitDouble = 70.0
 let explicitDouble: Double = 70
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Create a constant with an explicit type of Float and a value of 4.
 
 値が暗黙のうちに別の型に変換されることはありません。
@@ -56,7 +56,7 @@ let width = 94
 let widthLabel = label + String(width)
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Try removing the conversion to String from the last line. What error do you get?
 
 文字列に値を含める方法も簡単です。
@@ -70,7 +70,7 @@ let appleSummary = "I have \(apples) apples."
 let fruitSummary = "I have \(apples + oranges) pieces of fruit."
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Use \() to include a floating-point calculation in a string and to include someone’s name in a greeting.
 
 複数行に渡る文字列には、3つのダブルクォーテーション記号`"""`を使用します。各
@@ -162,7 +162,7 @@ if let name = optionalName {
 }
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Change optionalName to nil. What greeting do you get? Add an else clause that sets a different greeting if optionalName is nil.
 
 オプショナル値が`nil`の場合、条件式は`false`となり、波括弧`{}`の中のコードはスキップされます。
@@ -195,7 +195,7 @@ default:
 // Prints "Is it a spicy red pepper?"
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Try removing the default case. What error do you get?
 
 パターンに一致した値を定数に代入するために、パターン内で`let`が使用できることに注目してください。
@@ -224,7 +224,7 @@ print(largest)
 // Prints "25"
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Replace the _ with a variable name, and keep track of which kind of number was the largest.
 
 `while`ループ構文を使用すると、条件が変更されるまでコードのブロックを繰り返すことができます。
@@ -274,7 +274,7 @@ func greet(person: String, day: String) -> String {
 greet(person: "Bob", day: "Tuesday")
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Remove the day parameter. Add a parameter to include today’s lunch special in the greeting.
 
 原則として、関数は引数の名前を「呼び出し時のラベル」としても使用します。
@@ -376,7 +376,7 @@ numbers.map({ (number: Int) -> Int in
 })
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Rewrite the closure to return zero for all odd numbers.
 
 いくつかの方法によって、クロージャをより簡潔に記述できます。
@@ -416,7 +416,7 @@ class Shape {
 }
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Add a constant property with let, and add another method that takes an argument.
 
 クラスのインスタンスを作成するには、クラス名の後に括弧`()`を付けます。
@@ -483,7 +483,7 @@ test.area()
 test.simpleDescription()
 ```
 
-> EXPERIMENT
+> EXPERIMENT\
 > Make another subclass of NamedShape called Circle that takes a radius and a name as arguments to its initializer. Implement an area() and a simpleDescription() method on the Circle class.
 
 単純な格納プロパティ以外に、プロパティにゲッターとセッターを設定できます。
